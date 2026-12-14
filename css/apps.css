@@ -1,0 +1,62 @@
+:root{--stripe:#000083;--end:#1861bd;--accent:#ffe265;--night:#101033;--paper:#fffef5;--ink:#17162d;--link:#0000bb;--heading:#181866}
+[data-theme=green]{--wall:#001b12;--stripe:#062719;--end:#11643a;--silver:#aed1af;--accent:#7dff9e;--night:#001209;--ink:#b4ffbe;--paper:#092118;--link:#85ffe7;--heading:#74ff99}
+[data-theme=vapor]{--wall:#58207f;--stripe:#52178f;--end:#ae226f;--silver:#d4bff7;--accent:#84f8ff;--night:#300e55;--paper:#fff0ff;--link:#7d146e;--heading:#531187}
+[data-theme=sunset]{--wall:#ad4126;--stripe:#7c1837;--end:#b34818;--silver:#f6c58b;--accent:#ffc464;--night:#49172e;--paper:#fff4da;--link:#8e2210;--heading:#681d36}
+[data-theme=midnight]{--wall:#0b1026;--stripe:#161b44;--end:#37558c;--silver:#acbdd9;--accent:#9acbff;--night:#070c20;--paper:#17253e;--ink:#e1ecff;--link:#93e3ff;--heading:#b5cfff}
+:root:not([data-theme=classic]) body{background:radial-gradient(#fff2 1px,transparent 1px) 0 0/5px 5px,var(--wall,#087f80)}
+:root:not([data-theme=classic]) .window{box-shadow:var(--edge),6px 7px #0005}
+:root:not([data-theme=classic]) .page{background:var(--silver)}
+.title,h2{background:linear-gradient(90deg,var(--stripe),var(--end))}
+.hero,.viewer,#idle{background-color:var(--night)}
+h1{text-shadow:4px 5px var(--end)}
+em{color:var(--accent)}
+article{background:var(--paper);color:var(--ink)}
+article a{color:var(--link)}
+article a:hover{text-decoration-thickness:3px}
+h3,#experience h4,#experience li::marker{color:var(--heading)}
+.tools98,.tools98 button,.labControls,.shortcuts,.palettes button{display:flex;align-items:center;gap:6px;justify-content:center}
+.tools98{margin-left:auto;padding:0 5px}
+.tools98 div{display:flex}
+.tools98 button,.shortcuts button,.labControls button,.run{min-height:34px}
+.tools98 b{background:#121c29;color:#a3ff83;padding:2px;font:13px monospace}
+.tools98 i{width:19px;height:17px;box-shadow:var(--in);background:linear-gradient(130deg,#ff6262 33%,#ffdc4d 33% 66%,#3687d7 66%)}
+.tools98 [aria-pressed=true],.palettes [aria-pressed=true]{background:var(--stripe);color:white;box-shadow:var(--in)}
+.run{background:var(--silver);font: bold 13px monospace}
+#app98{width:min(680px,97vw);height:fit-content;max-height:92dvh;background:var(--silver);color:#14182e;padding:5px;box-shadow:var(--edge),7px 7px #0005}
+#app98::backdrop{background:#080b244f}
+#app98 .title{position:sticky;top:0;z-index:1}
+#app98 .title button{margin-left:auto;padding:2px 9px;font-size:21px}
+#app98:has(.palettes){width:min(420px,95vw)}
+.palettes{display:grid;padding:10px;gap:5px}
+.palettes button{justify-content:start;gap:16px;padding:12px}
+.palettes span{display:flex;border:1px solid #252535}
+.palettes i{width:32px;height:24px}
+.console,.meter{background:#06130f;color:#96ffae;padding:14px;box-shadow:var(--in);font:16px/1.45 'Courier New',monospace}
+.console [role=log]{height:min(34vh,260px);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.console [role=log] div{margin-bottom:7px}
+.console [role=log] div:first-child{color:#ffdf69}
+.console form{display:flex;align-items:center}
+.console input{min-width:0;width:100%;color:inherit;background:none;border:0;font:inherit;outline:none;caret-color:#fc3}
+.console form:focus-within{border-bottom:1px solid #89ffad}
+.shortcuts,.labControls{flex-wrap:wrap;margin:8px auto}
+.lab{padding:0 8px 6px;text-align:center;font-size:14px}
+.lab p{margin:9px auto}
+.lab canvas{width:100%;display:block;touch-action:none;cursor:crosshair}
+.meter{font-weight:bold;font-size:14px;padding:8px;white-space:pre-wrap}
+.labControls label{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}
+.labControls input{accent-color:var(--stripe);width:min(200px,55vw)}
+#help [hidden]{display:none}
+@media(max-width:850px){
+ nav{flex-wrap:wrap}
+ .tools98{width:100%;padding:4px 0 1px;border-top:2px groove white}
+ nav a{flex:1}
+}
+@media(max-width:440px){
+ .tools98{gap:3px}
+ .tools98 button{padding:6px;font-size:13px}
+ .console{padding:8px;font-size:14px}
+ .meter{font-size:12px}
+ .palettes button{gap:8px}
+ .palettes i{width:23px}
+ :lang(fr) nav a{font-size:12px}
+}

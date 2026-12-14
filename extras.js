@@ -17,7 +17,7 @@ document.body.insertAdjacentHTML('beforeend', `
     </div>
     <div class="controls">
       <button id="prev" aria-label="Previous track">|◀</button>
-      <button id="play">▶ Play</button>
+      <button id="play">${tr("▶ Play","▶ Lire")}</button>
       <button id="next" aria-label="Next track">▶|</button>
       <label>Vol <input aria-label="Music volume" type="range" min="0" max="100" value="35"></label>
     </div>
@@ -67,12 +67,12 @@ function selectTrack(index) {
   current = (index + songs.length) % songs.length;
   get('#track').textContent = '0' + (current+1) + '  ' + songs[current][0];
   audio.src = 'assets/' + songs[current][1] + '.mp3';
-  display.textContent = 'STOPPED';
+  display.textContent = tr('STOPPED','ARRÊT');
   if (playing) startMusic();
 }
 function startMusic() {
   audio.play().catch(error => {
-    if (error.name !== 'AbortError') display.textContent = 'Playback unavailable';
+    if (error.name !== 'AbortError') display.textContent = tr('Playback unavailable','Lecture impossible');
   });
 }
 play.onclick = () => audio.paused ? startMusic() : audio.pause();
@@ -80,10 +80,10 @@ get('#next').onclick = () => selectTrack(current+1);
 get('#prev').onclick = () => selectTrack(current-1);
 get('input[type=range]').oninput = e => audio.volume = e.target.value / 100;
 function updatePlayer() {
-  play.textContent = audio.paused ? '▶ Play' : 'Ⅱ Pause';
-  toggle.textContent = audio.paused ? '♫ Radio' : '♫ Playing';
+  play.textContent = audio.paused ? tr('▶ Play','▶ Lire') : 'Ⅱ Pause';
+  toggle.textContent = audio.paused ? '♫ Radio' : tr('♫ Playing','♫ Lecture');
   const seconds = Math.floor(audio.currentTime);
-  display.textContent = (audio.paused ? 'PAUSED ' : 'LOOP ') + '0:' + String(seconds).padStart(2,'0');
+  display.textContent = (audio.paused ? 'PAUSE ' : tr('LOOP ','BOUCLE ')) + '0:' + String(seconds).padStart(2,'0');
   for (const [i,bar] of [...eq.children].entries()) {
     const height = audio.paused ? 1 : reduced.matches ? 4 : 1+Math.floor(8*Math.abs(Math.sin(audio.currentTime*5+i*.71)));
     bar.style.height = height*4+'px';
@@ -130,7 +130,7 @@ function resetIdle() {
   clearTimeout(idleTimer);
   if (auto.checked && !document.hidden && home) {
     idleTimer = setTimeout(() => {
-      if (!boot.open && !idle.open) idle.showModal();
+      if (!document.querySelector('dialog[open]')) idle.showModal();
     },60000);
   }
 }

@@ -1,5 +1,5 @@
 const clock = document.querySelector('time');
-const localTime = new Intl.DateTimeFormat('en-US', {
+const localTime = new Intl.DateTimeFormat(tr('en-US','fr-FR'), {
   timeZone: 'Africa/Casablanca', hour: 'numeric', minute: '2-digit'
 });
 function updateClock() {
