@@ -36,6 +36,9 @@ h2{font-size:16px}
 article{padding:20px;background:#fffef5;box-shadow:var(--in);margin-top:4px;flex:1;font-size:15px;overflow-wrap:anywhere}
 h3{margin:0;color:#181866;font:normal 28px/1 Jersey,monospace}
 article p{margin:12px 0}
+#experience h4{margin:0;color:#181866}
+#experience ul{margin:6px 0 0;padding-left:18px;list-style:square}
+#experience li::marker{color:#00625c}
 code{font-size:14px;color:#00625c}
 mark{vertical-align:middle;display:inline-block;transform:rotate(-6deg)}
 hr{border:0;border-top:2px groove white;margin:18px 0}
